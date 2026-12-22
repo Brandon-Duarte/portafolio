@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   description: `Currículum de ${site.fullName}: ${site.description}`,
 };
 
-// Si quieres publicar tu telefono en la web, descomenta y agregalo a la cabecera.
-// const phone = "+56 9 5387 0950";
-
 function Rule({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="mb-4 border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
@@ -80,10 +77,10 @@ export default function CvPage() {
       <section className="mt-9">
         <Rule>Perfil profesional</Rule>
         <p className="text-sm leading-relaxed text-muted">
-          Estudiante de último año de Ingeniería de Ejecución en Computación e Informática (USACH).
-          Experiencia en desarrollo full-stack e IA aplicada: asistentes conversacionales con
-          arquitectura RAG (LangChain, FAISS, embeddings, LLM), APIs REST en Java/Spring Boot, Go y
-          Python/FastAPI, y pipelines de ingesta validados sobre millones de registros.
+          Desarrollador de software con un año de experiencia en CITIAPS (USACH), enfocado en IA
+          aplicada y seguridad. Trabajo con asistentes conversacionales RAG (LangChain, FAISS,
+          embeddings, LLM), APIs REST en Java/Spring Boot, Go y Python/FastAPI, y pipelines
+          DevSecOps en Jenkins. Titulación prevista: marzo de 2027.
         </p>
       </section>
 
@@ -167,7 +164,7 @@ export default function CvPage() {
           ))}
           <div className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
             <dt className="text-sm font-medium text-fg">Idiomas</dt>
-            <dd className="text-sm text-muted">Español (nativo), inglés.</dd>
+            <dd className="text-sm text-muted">Español (nativo) · Inglés (básico-intermedio, A2–B1; lectura fluida de documentación técnica).</dd>
           </div>
         </dl>
       </section>
