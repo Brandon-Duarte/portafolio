@@ -90,7 +90,6 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Backend", "DevSecOps", "Datos"],
-    repo: "https://github.com/Brandon-Duarte/DevSecOps---Wazuh",
     image: { src: "/proyectos/vulncheck.png", alt: "Diagrama de VulnCheck: ingesta por streaming desde Wazuh hacia PostgreSQL, comparación entre cargas consecutivas y clasificación de cada hallazgo como nueva, persistente o remediada, junto al pipeline DevSecOps de 13 etapas en Jenkins con Gitleaks, Trivy, OWASP Dependency-Check, SonarQube y OWASP ZAP" },
   },
   {
