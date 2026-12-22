@@ -58,7 +58,6 @@ export const projects: Project[] = [
       },
     ],
     tags: ["IA", "Full-stack", "Salud"],
-    repo: "https://github.com/Brandon-Duarte/Asistente-de-salud-con-arquitectura-RAG",
     image: { src: "/proyectos/asistente-rag.png", alt: "Diagrama del asistente de salud: cada consulta pasa por la limpieza del texto, la detección de emergencias, la detección de crisis de salud mental, la whitelist semántica con FAISS y, si ninguna responde, la recuperación sobre base de conocimiento con LLM" },
   },
   {
