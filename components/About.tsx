@@ -10,7 +10,7 @@ const focus = [
   },
   {
     title: "Backend que aguanta datos reales",
-    body: "APIs REST en Spring Boot, FastAPI y Gin, con ingesta por streaming a memoria constante y consultas analíticas sobre millones de filas.",
+    body: "APIs REST en Spring Boot, FastAPI y Gin, con ingesta por streaming a memoria constante y filtros combinables sobre series históricas.",
   },
   {
     title: "Optimización y decisión",
@@ -27,7 +27,7 @@ export default function About() {
     <Section
       id="sobre-mi"
       eyebrow="Sobre mí"
-      title="Ingeniería con orientación a inteligencia artificial"
+      title="Desarrollo de software con IA aplicada y seguridad"
       lead="Me interesa el punto donde la IA deja de ser un experimento y entra en un sistema real: con datos propios, restricciones de dominio, usuarios que no son técnicos y consecuencias si la respuesta está mal."
     >
       <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
@@ -36,10 +36,10 @@ export default function About() {
             <div className="space-y-4 text-base leading-relaxed text-muted">
               <p>
                 Trabajo principalmente en <strong className="font-medium text-fg">full-stack e IA
-                aplicada</strong>. En el Hospital de Urgencia Asistencia Pública construí desde cero
-                un asistente conversacional de salud para personas mayores, con una arquitectura RAG
-                que resuelve las consultas frecuentes sin invocar al modelo de lenguaje y que se
-                niega a responder cuando la pregunta queda fuera de su alcance.
+                aplicada</strong>. En el Hospital de Urgencia Asistencia Pública, en un equipo de tres,
+                construí la parte de IA de un asistente conversacional de salud para personas mayores,
+                con una arquitectura RAG que resuelve las consultas frecuentes sin invocar al modelo
+                de lenguaje y que detecta emergencias y crisis de salud mental antes de llamarlo.
               </p>
               <p>
                 En paralelo desarrollo mi Trabajo de Título sobre{" "}

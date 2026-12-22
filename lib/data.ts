@@ -29,13 +29,14 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "Plataforma web educativa sobre uso seguro de IA para personas mayores. Construí desde cero el asistente conversacional de salud con un pipeline híbrido de tres niveles whitelist semántica con FAISS, recuperación sobre base de conocimiento y guardrail de fuera de alcance que resuelve las consultas frecuentes sin invocar al LLM.",
+      "Plataforma web educativa de uso seguro de IA para personas mayores, hecha por un equipo de 3 desarrolladores. Construí el stack de IA del asistente: detección de emergencias y de crisis de salud mental antes de llamar al LLM, whitelist semántica con FAISS y recuperación sobre base de conocimiento, con LangChain, embeddings locales en español y LLM vía Groq con modelo de respaldo. Las consultas frecuentes no pasan por el LLM.",
     highlights: [
-      "Pipeline RAG híbrido de tres niveles: whitelist semántica, recuperación sobre base de conocimiento y guardrail de fuera de alcance.",
+      "Encontré y corregí una inyección de prompt que lograba que el asistente indicara una dosis en 2 de cada 3 intentos: limpieza de la pregunta, regla en el prompt, control de dosis en la respuesta y pruebas automáticas.",
+      "Orden de cada consulta: limpieza del texto, emergencias, crisis de salud mental, whitelist semántica y recuperación con LLM.",
       "Embeddings locales en español con sentence-transformers y LLM vía Groq con modelo de respaldo.",
       "Calibración de umbrales de distancia para reducir falsos positivos en la clasificación de consultas.",
       "Detección de crisis de salud mental con derivación a canales de ayuda.",
-      "Backend FastAPI con PostgreSQL, SQLAlchemy, Alembic y autenticación OAuth + JWT.",
+      "Desarrollé el backend del asistente en Python 3.12 / FastAPI (PostgreSQL, SQLAlchemy) y parte del frontend en Next.js 16 y React 19, con accesibilidad para adultos mayores.",
       "Documentación de traspaso técnico entregada al hospital.",
     ],
     stack: [
@@ -58,7 +59,7 @@ export const projects: Project[] = [
     ],
     tags: ["IA", "Full-stack", "Salud"],
     repo: "https://github.com/Brandon-Duarte/Asistente-de-salud-con-arquitectura-RAG",
-    image: { src: "/proyectos/asistente-rag.png", alt: "Diagrama del pipeline RAG de tres niveles: la consulta pasa por embedding y clasificación por distancia, y deriva a whitelist semántica con FAISS, a recuperación sobre base de conocimiento con LLM, o al guardrail de fuera de alcance" },
+    image: { src: "/proyectos/asistente-rag.png", alt: "Diagrama del asistente de salud: cada consulta pasa por la limpieza del texto, la detección de emergencias, la detección de crisis de salud mental, la whitelist semántica con FAISS y, si ninguna responde, la recuperación sobre base de conocimiento con LLM" },
   },
   {
     slug: "vulncheck-wazuh",
@@ -69,25 +70,29 @@ export const projects: Project[] = [
     summary:
       "Wazuh muestra el estado actual de las vulnerabilidades, pero no conserva la historia. VulnCheck ingiere los hallazgos del SIEM como serie temporal, compara cada carga con la anterior y marca cada vulnerabilidad como NUEVA, PERSISTENTE o REMEDIADA.",
     highlights: [
-      "Ingesta por streaming y escritura por lotes a memoria constante: 3.557 registros/s sobre 6,4 millones de filas.",
+      "Ingesta por streaming y escritura por lotes a memoria constante: 3.557 registros/s, medidos con 35 mil registros.",
       "Trazabilidad por hallazgo comparando cargas consecutivas del SIEM.",
       "12 filtros combinables y clasificación temporal con window functions de PostgreSQL.",
       "Ingesta asíncrona por chunks con barra de progreso consultable.",
-      "Pipeline DevSecOps completo en Jenkins: build, análisis estático con SonarQube, despliegue y escaneo.",
+      "Pipeline DevSecOps de 13 etapas en Jenkins con Gitleaks, Trivy, OWASP Dependency-Check, SonarQube y OWASP ZAP.",
+      "El pipeline detectó tres vulnerabilidades críticas en el Tomcat que trae Spring Boot; tras subir la versión, el escaneo siguiente confirmó cero críticas.",
     ],
     metrics: [
       { value: "3.557", label: "registros/s de ingesta" },
-      { value: "6,4 M", label: "filas procesadas" },
+      { value: "13", label: "etapas en el pipeline DevSecOps" },
       { value: "12", label: "filtros combinables" },
     ],
     stack: [
-      { group: "Backend", items: ["Java 21", "Spring Boot", "PostgreSQL 16", "JPA/Hibernate"] },
+      { group: "Backend", items: ["Java 17", "Spring Boot 4", "PostgreSQL 16", "JPA/Hibernate"] },
       { group: "Frontend", items: ["React 19", "TypeScript"] },
-      { group: "DevSecOps", items: ["Jenkins", "SonarQube", "Docker", "Wazuh (SIEM)"] },
+      {
+        group: "DevSecOps",
+        items: ["Jenkins", "Gitleaks", "Trivy", "OWASP Dependency-Check", "SonarQube", "OWASP ZAP", "Docker", "Wazuh (SIEM)"],
+      },
     ],
     tags: ["Backend", "DevSecOps", "Datos"],
     repo: "https://github.com/Brandon-Duarte/DevSecOps---Wazuh",
-    image: { src: "/proyectos/vulncheck.png", alt: "Diagrama de VulnCheck: ingesta por streaming desde Wazuh hacia PostgreSQL, comparación entre cargas consecutivas y clasificación de cada hallazgo como nueva, persistente o remediada, junto al pipeline DevSecOps en Jenkins" },
+    image: { src: "/proyectos/vulncheck.png", alt: "Diagrama de VulnCheck: ingesta por streaming desde Wazuh hacia PostgreSQL, comparación entre cargas consecutivas y clasificación de cada hallazgo como nueva, persistente o remediada, junto al pipeline DevSecOps de 13 etapas en Jenkins con Gitleaks, Trivy, OWASP Dependency-Check, SonarQube y OWASP ZAP" },
   },
   {
     slug: "toolrent",
@@ -139,7 +144,7 @@ export const experience: Experience[] = [
     kind: "formacion",
     current: true,
     bullets: [
-      "Modelo de optimización binaria de tres objetivos en conflicto cobertura ponderada por riesgo, tiempo de traslado y costo resuelto con NSGA-II sobre 2.371 zonas censales y 287 centros de atención primaria.",
+      "Modelo de optimización binaria de tres objetivos en conflicto cobertura ponderada por riesgo, tiempo de traslado y costo resuelto con NSGA-II sobre 2.371 zonas censales y 193 recintos candidatos.",
       "Matrices origen-destino sobre red vial real con OpenRouteService y diseño factorial de 3 umbrales × 2 esquemas de costo, con 31 réplicas por escenario.",
       "Evaluación con hipervolumen, indicador ε aditivo e IGD⁺ frente a cuatro métodos de referencia, incluida resolución exacta por ε-restricciones con Pyomo/HiGHS.",
       "Contrastes no paramétricos con corrección de Holm sobre los resultados experimentales.",
@@ -154,8 +159,9 @@ export const experience: Experience[] = [
     kind: "proyecto",
     bullets: [
       "Desarrollo de una plataforma educativa de uso seguro de IA para personas mayores, entregada al HUAP con documentación de traspaso técnico.",
-      "Construcción completa del stack de IA: arquitectura RAG, embeddings locales en español, guardrails y detección de crisis de salud mental.",
-      "Backend en Python 3.12 / FastAPI con PostgreSQL, OAuth + JWT, y parte del frontend en Next.js 16 y React 19.",
+      "Construcción del stack de IA del asistente: detección de emergencias y de crisis de salud mental, whitelist semántica, recuperación sobre base de conocimiento y embeddings locales en español.",
+      "Corrección de una inyección de prompt que lograba que el asistente indicara una dosis en 2 de cada 3 intentos.",
+      "Backend del asistente en Python 3.12 / FastAPI con PostgreSQL y SQLAlchemy, y parte del frontend en Next.js 16 y React 19.",
       "Accesibilidad orientada a adultos mayores en toda la interfaz del asistente.",
     ],
     stack: ["Python", "FastAPI", "LangChain", "FAISS", "PostgreSQL", "Next.js", "React", "Docker"],
@@ -164,7 +170,7 @@ export const experience: Experience[] = [
     org: "CITIAPS — Centro de Innovación USACH",
     role: "Desarrollador de Software · Plataforma SDT",
     place: "Santiago, Chile",
-    period: "2025",
+    period: "09/2025 – 09/2026",
     kind: "trabajo",
     bullets: [
       "Extensión de una API REST heredada en Go (Gin) y MongoDB con el módulo de buzón de requerimientos: filtros, ciclo de estados e historial de trazabilidad.",
@@ -179,12 +185,12 @@ export const experience: Experience[] = [
 export const education = {
   school: "Universidad de Santiago de Chile",
   degree: "Ingeniería de Ejecución en Computación e Informática",
-  period: "2023 – 2026 (egreso previsto)",
+  period: "2023 – 2027 (titulación prevista)",
   place: "Santiago, Chile",
 };
 
 export const stats = [
-  { value: "6,4 M", label: "filas procesadas en pipelines de ingesta" },
+  { value: "13", label: "etapas en un pipeline DevSecOps" },
   { value: "2.371", label: "zonas censales modeladas con NSGA-II" },
   { value: "4", label: "lenguajes usados en proyectos reales" },
   { value: "3", label: "proyectos de ingeniería entregados" },
@@ -193,7 +199,7 @@ export const stats = [
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Lenguajes",
-    items: ["Python", "Java 17 / 21", "Go", "TypeScript", "JavaScript", "SQL", "C"],
+    items: ["Python", "Java 17", "Go", "TypeScript", "JavaScript", "SQL", "C"],
   },
   {
     group: "IA y datos",
@@ -239,13 +245,23 @@ export const skills: { group: string; items: string[] }[] = [
       "Docker Compose",
       "Nginx",
       "Jenkins",
-      "SonarQube",
       "Git / GitHub",
       "Linux / WSL2",
     ],
   },
   {
     group: "Calidad y seguridad",
-    items: ["pytest", "JUnit 5", "Mockito", "Wazuh (SIEM)", "Auditoría de vulnerabilidades"],
+    items: [
+      "Gitleaks",
+      "Trivy",
+      "OWASP Dependency-Check (SCA)",
+      "SonarQube (SAST)",
+      "OWASP ZAP (DAST)",
+      "Wazuh (SIEM)",
+      "Auditoría de vulnerabilidades",
+      "pytest",
+      "JUnit 5",
+      "Mockito",
+    ],
   },
 ];

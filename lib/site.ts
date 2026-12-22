@@ -2,7 +2,7 @@ export const site = {
   name: "Brandon Duarte",
   fullName: "Brandon Lee Duarte Miranda",
   role: "Desarrollador de Software",
-  headline: "Ingeniería Informática con orientación a Inteligencia Artificial",
+  headline: "IA aplicada y seguridad",
   location: "Santiago, Chile",
   email: "brandon.duarte.dev@gmail.com",
   github: "https://github.com/Brandon-Duarte",
@@ -11,7 +11,7 @@ export const site = {
   url: "https://brandon-duarte.vercel.app",
   cv: "/CV-Brandon-Duarte-Miranda.pdf",
   description:
-    "Desarrollador full-stack con foco en IA aplicada: arquitecturas RAG, APIs REST en Java, Go y Python, y optimizacion multiobjetivo con algoritmos evolutivos.",
+    "Desarrollador de software enfocado en IA aplicada y seguridad: asistentes conversacionales RAG, APIs REST en Java, Go y Python, y pipelines DevSecOps en Jenkins.",
 } as const;
 
 export const nav = [

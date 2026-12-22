@@ -57,8 +57,8 @@ export default function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            IA aplicada · Arquitecturas RAG · APIs REST en Java, Go y Python · Optimización
-            multiobjetivo
+            IA aplicada y seguridad · Asistentes RAG · APIs REST en Java, Go y Python · Pipelines
+            DevSecOps
           </div>
         </div>
 

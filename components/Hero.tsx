@@ -18,6 +18,7 @@ const ROLES = [
   "IA aplicada y arquitecturas RAG",
   "APIs REST en Java, Go y Python",
   "Desarrollo full-stack",
+  "Seguridad y DevSecOps",
 ];
 
 /** Escribe y borra cada rol, letra por letra. */
@@ -97,10 +98,10 @@ export default function Hero() {
 
             <Reveal delay={240}>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                Estudiante de último año de <strong className="font-medium text-fg">Ingeniería de
-                Ejecución en Computación e Informática (USACH)</strong>. Construyo sistemas donde la IA
-                resuelve un problema concreto: asistentes conversacionales con arquitectura RAG y
-                pipelines de datos validados sobre millones de registros.
+                Desarrollador de software con un año de experiencia en CITIAPS (USACH), enfocado en{" "}
+                <strong className="font-medium text-fg">IA aplicada y seguridad</strong>. Trabajo con
+                asistentes conversacionales RAG, APIs REST en Java, Go y Python, y pipelines DevSecOps
+                en Jenkins.
               </p>
             </Reveal>
 
